@@ -52,6 +52,9 @@ Rails.application.routes.draw do
 
   namespace :admin do
     resources :manufacturers, :equipment
+    resources :users, only: [:index, :new, :create, :edit, :update] do
+      patch :toggle_active, on: :member
+    end
   end
 
   resources :task_lists do
