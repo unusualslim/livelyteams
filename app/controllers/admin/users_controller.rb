@@ -51,7 +51,7 @@ class Admin::UsersController < ApplicationController
   end
 
   def require_internal_admin!
-    unless current_user&.role_names&.include?("internal_admin")
+    unless current_user&.internal?
       redirect_to root_path, alert: "Not authorized."
     end
   end
